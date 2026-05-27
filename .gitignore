@@ -1,0 +1,38 @@
+# Rojo build outputs
+build/
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+
+# Roblox Studio backup files
+*.rbxl.lock
+*.rbxlx.lock
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Node (au cas où Aftman/Foreman/Wally seraient utilisés)
+node_modules/
+
+# Wally (package manager Roblox)
+Packages/
+ServerPackages/
+DevPackages/
+wally.lock
+sourcemap.json
+
+# Aftman / Rokit
+.tool-versions

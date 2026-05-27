@@ -1,0 +1,74 @@
+{
+  "name": "GrowAPlanet",
+  "tree": {
+    "$className": "DataModel",
+
+    "ServerScriptService": {
+      "$path": "5-implementation/scripts/ServerScriptService"
+    },
+
+    "ServerStorage": {
+      "$path": "5-implementation/scripts/ServerStorage"
+    },
+
+    "ReplicatedStorage": {
+      "$path": "5-implementation/scripts/ReplicatedStorage"
+    },
+
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$path": "5-implementation/scripts/StarterPlayerScripts"
+      }
+    },
+
+    "Workspace": {
+      "$className": "Workspace",
+      "$properties": {
+        "Gravity": 196.2
+      },
+      "Baseplate": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": true,
+          "Size": [512, 1, 512],
+          "Position": [0, 0, 0],
+          "Color": [0.1, 0.1, 0.15],
+          "Material": "Slate",
+          "TopSurface": "Smooth",
+          "BottomSurface": "Smooth"
+        }
+      },
+      "SpawnLocation": {
+        "$className": "SpawnLocation",
+        "$properties": {
+          "Anchored": true,
+          "CanCollide": true,
+          "Position": [0, 5, 0],
+          "Size": [10, 1, 10]
+        }
+      }
+    },
+
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Technology": "Future",
+        "Ambient": [0.1, 0.1, 0.2],
+        "OutdoorAmbient": [0.1, 0.1, 0.2],
+        "Brightness": 1,
+        "ClockTime": 0,
+        "FogColor": [0.05, 0.05, 0.15],
+        "FogEnd": 1500,
+        "FogStart": 100
+      }
+    },
+
+    "SoundService": {
+      "$className": "SoundService",
+      "$properties": {
+        "RespectFilteringEnabled": true
+      }
+    }
+  }
+}
