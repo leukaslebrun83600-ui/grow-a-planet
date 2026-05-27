@@ -8,8 +8,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
-local SharedConfig = require(ReplicatedStorage.Modules.SharedConfig)
-local Utils = require(ReplicatedStorage.Modules.Utils)
+local Modules = ReplicatedStorage:WaitForChild("Modules")
+local SharedConfig = require(Modules:WaitForChild("SharedConfig"))
+local Utils = require(Modules:WaitForChild("Utils"))
 
 local Events = ReplicatedStorage:WaitForChild("Events")
 
@@ -63,21 +64,20 @@ local indexLabel = makeLabel("Index", screen, {
     TextXAlignment = Enum.TextXAlignment.Right,
 })
 
--- Bottom-center : Pull button
-local pullBtn = Instance.new("TextButton")
-pullBtn.Name = "PullButton"
-pullBtn.Size = UDim2.new(0, 300, 0, 90)
-pullBtn.Position = UDim2.new(0.5, -150, 1, -120)
-pullBtn.BackgroundColor3 = SharedConfig.UI_COLORS.secondary
-pullBtn.TextColor3 = SharedConfig.UI_COLORS.text
-pullBtn.Text = "🎰 PULL"
-pullBtn.Font = Enum.Font.GothamBlack
-pullBtn.TextScaled = true
-pullBtn.BorderSizePixel = 0
-pullBtn.AutoButtonColor = true
-pullBtn.Parent = screen
-local corner = Instance.new("UICorner", pullBtn)
-corner.CornerRadius = UDim.new(0, 12)
+-- Bottom-center : indication levier (à la place du bouton Pull, on utilise le PullLever 3D)
+local hintLabel = Instance.new("TextLabel")
+hintLabel.Name = "PullHint"
+hintLabel.Size = UDim2.new(0, 400, 0, 40)
+hintLabel.Position = UDim2.new(0.5, -200, 1, -60)
+hintLabel.BackgroundColor3 = SharedConfig.UI_COLORS.background
+hintLabel.BackgroundTransparency = 0.4
+hintLabel.TextColor3 = SharedConfig.UI_COLORS.accent
+hintLabel.Text = "Approche du 🎰 Cosmic Roller et appuie sur E"
+hintLabel.Font = Enum.Font.GothamBold
+hintLabel.TextScaled = true
+hintLabel.BorderSizePixel = 0
+hintLabel.Parent = screen
+Instance.new("UICorner", hintLabel).CornerRadius = UDim.new(0, 8)
 
 -- Bottom-left : Multi-Pull + Luck (boutons upgrade)
 local mpBtn = Instance.new("TextButton")
@@ -128,13 +128,8 @@ local function ev(cat, name)
     return Events:WaitForChild(cat):WaitForChild(name)
 end
 
-local RequestPull = ev("PullEvents", "RequestPull")
 local RequestUpgradeMP = ev("UpgradeEvents", "RequestUpgradeMultiPull")
 local RequestUpgradeLuck = ev("UpgradeEvents", "RequestUpgradeLuck")
-
-pullBtn.MouseButton1Click:Connect(function()
-    RequestPull:FireServer()
-end)
 
 mpBtn.MouseButton1Click:Connect(function()
     RequestUpgradeMP:FireServer()

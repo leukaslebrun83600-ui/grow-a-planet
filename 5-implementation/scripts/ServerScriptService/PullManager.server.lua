@@ -128,6 +128,41 @@ RequestPull.OnServerEvent:Connect(function(player)
     performPull(player)
 end)
 
+-- Hook ProximityPrompt sur tous les Parts "PullLever" dans Workspace
+local Workspace = game:GetService("Workspace")
+
+local hookedPrompts = {}
+
+local function hookPrompt(prompt)
+    if hookedPrompts[prompt] then return end
+    -- On hook tous les ProximityPrompts dont le parent est un Part nommé "PullLever"
+    local parent = prompt.Parent
+    if not parent or not parent:IsA("BasePart") or parent.Name ~= "PullLever" then return end
+    hookedPrompts[prompt] = true
+    prompt.Triggered:Connect(function(player)
+        print(("[PullManager] Prompt triggered by %s"):format(player.Name))
+        local now = tick()
+        local last = lastPullByUser[player.UserId] or 0
+        if now - last < 0.5 then return end
+        lastPullByUser[player.UserId] = now
+        performPull(player)
+    end)
+    print("[PullManager] ✅ Hooked prompt on PullLever")
+end
+
+-- Scan initial
+for _, d in Workspace:GetDescendants() do
+    if d:IsA("ProximityPrompt") then hookPrompt(d) end
+end
+
+-- Et écoute les nouveaux ProximityPrompts ajoutés à Workspace
+Workspace.DescendantAdded:Connect(function(d)
+    if d:IsA("ProximityPrompt") then
+        task.wait(0.05)
+        hookPrompt(d)
+    end
+end)
+
 -- Auto-Pull gamepass : tick auto pour les joueurs qui le possèdent
 task.spawn(function()
     while true do
